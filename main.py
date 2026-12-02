@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
-"""Write the 1 kg high-protein pizza pitch to /output/entry.txt.
+"""Pitch the 1 kg High-Protein Pizza — writes the entry text to /output/entry.txt.
 
-Deterministic, standard library only. No network, no secrets, no chmod
-on /output itself (the grader runs as nobody and /output is a root
-mount point, so chmod on the directory would fail with EPERM).
+Standard library only, deterministic output, no network, no chmod.
 """
 
 import os
 
 ENTRY = (
-    "One kilo of pizza. About 135 g of protein. No compromise: "
-    "this 1 kg high-protein pizza is what Friday night deserves.\n\n"
-    "The base: 200 g Greek yogurt kneaded with 200 g self-raising flour, "
-    "already 40 g of protein before a topping lands. "
-    "Spread 120 g tomato passata, then 150 g low-fat mozzarella and "
-    "40 g parmesan. "
-    "Crown it with 150 g sliced chicken breast, peppers and mushrooms.\n\n"
-    "Bake at 220\u00b0C for 12-14 minutes until the edges blister and the "
-    "cheese browns. Slice it: crisp crust, rich tomato, stretchy "
-    "cheese, real chicken. One pizza, one kilo, about 135 g of protein. "
-    "Bake it tonight."
+    "One kilo of pizza, 120 grams of protein, and not one sad bite. "
+    "The dough does the heavy lifting: 400g strong bread flour worked "
+    "with 200g Greek yogurt and two eggs, so the base carries protein "
+    "before toppings land. Rolled thin, blasted at 250°C, crisp at the "
+    "edges and chewy in the middle — a real "
+    "crust, not a flatbread apology. On top: 200g passata, 250g low-fat "
+    "mozzarella that melts and pulls, 150g chicken, "
+    "spinach, chilli. Four slices, about 30g of protein each, and the "
+    "whole kilo tastes like Friday night. Mix, rest 30 minutes, "
+    "top, bake 12. One tray, one kilo, no powder aftertaste."
 )
 
 
-def main() -> None:
+def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
